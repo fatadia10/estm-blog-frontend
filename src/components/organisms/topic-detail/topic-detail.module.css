@@ -1,16 +1,4 @@
-.page {
-  width: min(calc(100% - var(--space-6)), var(--layout-reading-max));
-  margin-inline: auto;
-  padding: var(--space-6) 0;
-}
-
-.page > a {
-  display: inline-block;
-  margin-bottom: var(--space-6);
-}
-
-.page article,
-.comments {
+.article {
   padding: var(--space-5);
   border: var(--border-width-default) solid var(--color-border);
   border-radius: var(--radius-surface);
@@ -18,7 +6,7 @@
   box-shadow: var(--shadow-surface);
 }
 
-.page h1 {
+.article h1 {
   margin: var(--space-2) 0;
   line-height: var(--line-height-heading);
 }
@@ -28,10 +16,7 @@
   color: var(--color-text-muted);
 }
 
-.comments {
-  margin-top: var(--space-5);
-}
-
-.comments h2 {
-  margin-bottom: var(--space-2);
+.body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

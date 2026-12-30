@@ -14,10 +14,10 @@ réutilisation ou testabilité.
 | Molecule | Quelle petite combinaison forme une unité cohérente ? | `CategoryLabel`, `TopicCard` |
 | Organism | Quelle région autonome structure une partie de page ? | `TopicList`, `CategoryNavigation` |
 | Template | Comment les régions s’assemblent-elles sans charger les données ? | `BlogIndexTemplate` |
-| Page | Où les données, paramètres et erreurs App Router sont-ils résolus ? | `app/page.tsx`, `app/topics/[slug]/page.tsx` |
+| Page | Où les données, paramètres et erreurs App Router sont-ils résolus ? | `app/page.tsx`, `app/topics/[id]/page.tsx` |
 
-Exemple minimal : la page charge les sujets via le repository et les passe au template. Le
-template compose `CategoryNavigation` et `TopicList`. La liste crée des `TopicCard`, chaque
+Exemple minimal : la page charge catégories et sujets via le repository et les place dans le template. Le
+template accueille `CategoryNavigation` et `TopicList` (ou un état de chargement ou d’erreur). La liste crée des `TopicCard`, chaque
 carte réutilise `CategoryLabel`, qui associe le libellé à `CategoryDot`.
 
 Une simple balise native reste dans son parent quand son extraction n’ajoute ni contrat ni

@@ -1,6 +1,6 @@
 export type Category = {
   id: string;
-  slug: string;
+  code: string;
   name: string;
   color: string;
 };
@@ -12,14 +12,12 @@ export type PublicUser = {
 
 export type Topic = {
   id: string;
-  slug: string;
   title: string;
   excerpt: string;
   body: string;
   author: PublicUser;
   category: Category;
   publishedAt: string;
-  commentCount: number;
 };
 
 export type Comment = {

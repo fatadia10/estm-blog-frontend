@@ -2,7 +2,7 @@
 
 Statut : référence du socle existant, ne vaut pas validation d’un nouveau lot. Exigences : [PRD](../PRD.md).
 
-La base locale couvre la consultation R01–R03 avec des données fictives et les conventions R05–R06. Les comptes R04 et R08, les contributions R07, les médias R09 et les données distantes R10 restent à raccorder.
+La base locale couvre la consultation R01–R03 avec des données fictives et les conventions R05–R06. Les comptes R04 et R08, les contributions R07, les réponses R11, les médias R09 et les données distantes R10 restent à raccorder (R10 : lot 1).
 
 ## Architecture
 
@@ -29,3 +29,24 @@ La base locale couvre la consultation R01–R03 avec des données fictives et le
 - R05 : parcourir au clavier ; vérifier focus visible, erreurs textuelles et rendu à 375 px. À 320 pixels CSS, contrôler la redistribution lorsqu’elle s’applique.
 - R06 : ne jamais appliquer automatiquement un style ; une décision visuelle seulement appelle un choix humain.
 - R10 : voir le [contrat d’intégration front/API](../api-integration.md), sans annoncer un raccordement non réalisé.
+
+## Plan des lots
+
+Contrat relu en v0.5.1 (29 décembre 2026) : l’inscription (R08) et les réponses aux commentaires (R11) sont désormais proposées. Chaque lot demande sa propre spec validée avant développement.
+
+| Lot | Contenu | Dépend de | État |
+| --- | --- | --- | --- |
+| 1 | Lire les sujets réels : R01, R02, R03, R10, avec correction de `npm run typecheck` | — | [spec brouillon](LOT-1-LECTURE.md) |
+| 2 | Se connecter, compte, déconnexion : R04 | 1 | à spécifier |
+| 3 | S’inscrire : R08 (code par courriel, puis connexion R04) | 2 | débloqué côté contrat ; à spécifier |
+| 4 | Créer un sujet et commenter : R07 | 2 | à spécifier |
+| 5 | Répondre à un commentaire et lire les réponses : R11 (la lecture groupée des réponses peut être avancée sur demande ; le lot 1 affiche les commentaires à plat) | 4 | débloqué côté contrat ; à spécifier |
+| 6 | Pagination de la liste des sujets (le lot 1 affiche les 20 premiers) | 1 | plus tard ; l’API donne offset et limit mais pas de total |
+| 7 | Médias : R09 | 4 | service d’envoi non disponible ; en attente |
+
+R05 et R06 s’appliquent à chaque lot. La mise en ligne est exclue du lot 1 et demandée séparément.
+
+### Points relevés à la vérification du lot 1, à traiter dans un prochain lot
+
+- **Code HTTP d’une page introuvable** : `/topics/9999`, `/topics/abc` et `/topics/0` répondent 200 avec le contenu « Sujet introuvable » (`noindex` présent). Les robots et le suivi d’erreurs voient un succès ; viser 404.
+- **Titre d’onglet** : « Blog officiel de l’ESTM » s’affiche sur l’accueil, les sujets et la page introuvable. Donner à chaque page un titre propre (par exemple le titre du sujet).

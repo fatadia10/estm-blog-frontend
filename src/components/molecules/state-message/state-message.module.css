@@ -1,0 +1,19 @@
+.message {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5);
+  border: var(--border-width-default) dashed var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.message:focus-visible {
+  outline: var(--focus-ring-width) solid currentColor;
+  outline-offset: var(--space-2);
+}
+
+.error {
+  border: var(--border-width-strong) solid var(--color-text);
+}
