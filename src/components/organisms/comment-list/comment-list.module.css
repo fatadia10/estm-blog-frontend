@@ -1,33 +1,13 @@
 .comments {
-  margin-top: var(--space-5);
-  padding: var(--space-5);
-  border: var(--border-width-default) solid var(--color-border);
-  border-radius: var(--radius-surface);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-surface);
+  margin-top: var(--space-8);
 }
 
 .comments h2 {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-heading);
 }
 
 .list {
-  display: grid;
-  gap: var(--space-4);
   list-style: none;
-}
-
-.list li {
-  padding-top: var(--space-4);
-  border-top: var(--border-width-default) solid var(--color-border);
-}
-
-.meta {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-.body {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }

@@ -1,12 +1,13 @@
 import Link from "next/link";
-import styles from "./not-found.module.css";
+import { StateMessage } from "@/components/molecules/state-message/state-message";
+import { TopicPageTemplate } from "@/components/templates/topic-page-template/topic-page-template";
 
 export default function NotFound() {
   return (
-    <main className={styles.page}>
-      <h1>Sujet introuvable</h1>
-      <p>Ce sujet n’existe pas ou n’est plus disponible.</p>
-      <p><Link href="/">Revenir aux sujets</Link></p>
-    </main>
+    <TopicPageTemplate>
+      <StateMessage action={<p><Link href="/">Revenir aux sujets</Link></p>} headingLevel={1} kind="not-found" title="Sujet introuvable">
+        Ce sujet n’existe pas ou n’est plus disponible.
+      </StateMessage>
+    </TopicPageTemplate>
   );
 }

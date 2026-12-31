@@ -10,10 +10,10 @@ réutilisation ou testabilité.
 
 | Niveau | Question | Exemple du projet |
 |---|---|---|
-| Atom | Quelle unité visuelle minimale garde une fonction ? | `CategoryDot` |
-| Molecule | Quelle petite combinaison forme une unité cohérente ? | `CategoryLabel`, `TopicCard` |
-| Organism | Quelle région autonome structure une partie de page ? | `TopicList`, `CategoryNavigation` |
-| Template | Comment les régions s’assemblent-elles sans charger les données ? | `BlogIndexTemplate` |
+| Atom | Quelle unité visuelle minimale garde une fonction ? | `ChalkRule`, `ChalkArrow` (`CategoryDot` existe mais n’est plus affiché) |
+| Molecule | Quelle petite combinaison forme une unité cohérente ? | `CategoryLabel`, `TopicCard`, `CommentNode`, `StateMessage` |
+| Organism | Quelle région autonome structure une partie de page ? | `TopicList`, `CommentList`, `SiteHeader` |
+| Template | Comment les régions s’assemblent-elles sans charger les données ? | `BlogIndexTemplate`, `TopicPageTemplate` |
 | Page | Où les données, paramètres et erreurs App Router sont-ils résolus ? | `app/page.tsx`, `app/topics/[id]/page.tsx` |
 
 Exemple minimal : la page charge catégories et sujets via le repository et les place dans le template. Le

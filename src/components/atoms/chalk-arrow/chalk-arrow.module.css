@@ -1,0 +1,28 @@
+.arrow {
+  position: absolute;
+  top: var(--space-1);
+  left: calc((var(--chalk-arrow-width) + var(--space-1)) * -1);
+  width: var(--chalk-arrow-width);
+  height: var(--chalk-arrow-height);
+  overflow: visible;
+}
+
+.arrow path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: var(--chalk-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes chalk-arrow-write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(-20% -20% -20% -20%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    animation: chalk-arrow-write var(--motion-write-duration) var(--motion-write-ease) both;
+  }
+}

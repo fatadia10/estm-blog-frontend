@@ -74,15 +74,19 @@ export function parseTopic(value: unknown): Topic {
   };
 }
 
+/** Un parent_id absent ou invalide n'empêche pas de lire le commentaire : il est affiché comme racine. */
+function parseParentId(value: unknown): string | null {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? String(value) : null;
+}
+
 export function parseComment(value: unknown): Comment {
   const comment = asRecord(value, "commentaire");
-  const parentId = comment.parent_id;
   return {
     id: asId(comment.id, "commentaire.id"),
     topicId: asId(comment.topic_id, "commentaire.topic_id"),
     author: parseAuthor(comment.author),
     body: asText(comment.body, "commentaire.body"),
-    parentId: parentId === null || parentId === undefined ? null : asId(parentId, "commentaire.parent_id"),
+    parentId: parseParentId(comment.parent_id),
     publishedAt: asDate(comment.created_at, "commentaire.created_at"),
   };
 }

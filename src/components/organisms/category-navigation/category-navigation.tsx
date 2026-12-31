@@ -9,11 +9,11 @@ type CategoryNavigationProps = {
 export function CategoryNavigation({ categories }: CategoryNavigationProps) {
   return (
     <nav aria-label="Catégories" className={styles.navigation}>
-      <h2>Catégories fixes</h2>
+      <h2>Catégories</h2>
       <ul>
         {categories.map((category) => (
           <li key={category.id}>
-            <CategoryLabel color={category.color} name={category.name} />
+            <CategoryLabel name={category.name} />
           </li>
         ))}
       </ul>

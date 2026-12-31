@@ -1,0 +1,38 @@
+.comment {
+  padding-bottom: var(--space-4);
+}
+
+.reply {
+  margin-left: var(--reply-indent);
+  color: var(--color-accent);
+}
+
+.separator {
+  margin-bottom: var(--space-4);
+}
+
+.content {
+  position: relative;
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.reply .meta {
+  color: var(--color-accent);
+}
+
+.author {
+  font-weight: var(--font-weight-strong);
+}
+
+.body {
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-hand);
+  line-height: var(--line-height-hand);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

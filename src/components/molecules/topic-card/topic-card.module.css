@@ -1,23 +1,66 @@
-.card {
-  border: var(--border-width-default) solid var(--color-border);
-  border-radius: var(--radius-surface);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-surface);
+.topic {
+  display: grid;
+  grid-template-columns: var(--number-column) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding-block: var(--space-4);
 }
 
-.card h3 {
-  margin: var(--space-2) 0;
+.number {
+  color: var(--color-accent);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+}
+
+.content {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.topic:not(:has(.number)) .content {
+  grid-column: 1 / -1;
+}
+
+.topic h3 {
+  margin-bottom: var(--space-1);
   font-size: var(--font-size-title);
+  line-height: var(--line-height-heading);
+  overflow-wrap: anywhere;
 }
 
-.card h3 a {
+.topic h3 a {
+  display: inline-block;
+  min-height: var(--size-touch-target);
+  padding-block: var(--space-1);
+  text-decoration-line: none;
   text-decoration-thickness: var(--border-width-strong);
   text-underline-offset: var(--space-1);
 }
 
+/* Soulignement seulement au survol et au focus (le contour de focus jaune reste visible). */
+.topic h3 a:hover,
+.topic h3 a:focus-visible {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+}
+
+.featured h3 {
+  font-size: var(--font-size-featured);
+}
+
+/* Le plus récent : un trait de craie jaune sous le titre, sous la dernière ligne et jamais sur les lettres. */
+.underline {
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.excerpt {
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
 .meta {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }

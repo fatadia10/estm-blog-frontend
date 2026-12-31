@@ -1,0 +1,55 @@
+.stroke {
+  display: block;
+  width: 100%;
+  height: var(--chalk-rule-height);
+  overflow: visible;
+}
+
+.stroke path {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: var(--chalk-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.underline {
+  height: calc(var(--chalk-rule-height) * 1.4);
+}
+
+.underline path {
+  stroke: var(--color-accent);
+}
+
+.dotted path {
+  stroke-dasharray: 1 12;
+}
+
+.scribble path {
+  stroke: var(--color-text);
+}
+
+.short {
+  width: var(--chalk-short-width);
+}
+
+@keyframes chalk-stroke-write {
+  from { clip-path: inset(-100% 100% -100% 0); }
+  to { clip-path: inset(-100% -5% -100% 0); }
+}
+
+@keyframes chalk-stroke-pulse {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stroke {
+    animation: chalk-stroke-write var(--motion-write-duration) var(--motion-write-ease) both;
+  }
+
+  .dotted {
+    animation: chalk-stroke-pulse var(--motion-pulse-duration) ease-in-out infinite alternate;
+  }
+}

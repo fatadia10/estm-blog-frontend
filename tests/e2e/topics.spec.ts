@@ -46,8 +46,8 @@ test("L1-02 L1-03 le détail affiche le texte complet et les commentaires, même
     await expect(page.getByText("Fin du texte complet.", { exact: false })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: /commentaires/i })).toBeVisible();
     await expect(page.getByText("Premier commentaire synthétique.")).toBeVisible();
-    await expect(page.getByText("Réponse synthétique affichée à plat.")).toBeVisible();
-    await expect(page.getByText("Autre Membre")).toBeVisible();
+    await expect(page.getByText("Réponse synthétique de niveau 1.")).toBeVisible();
+    await expect(page.getByText("Autre Membre").first()).toBeVisible();
   }
   expect(await page.content()).not.toContain("identifiant-technique-secret");
   await expectNoHorizontalScroll(page);

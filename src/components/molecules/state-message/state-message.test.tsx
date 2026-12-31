@@ -14,4 +14,23 @@ describe("StateMessage", () => {
     expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
+
+  it("garde la liste vide et l'introuvable calmes : ni alerte ni statut", () => {
+    const { rerender } = render(<StateMessage kind="empty" title="Le fil est vide">Rien ici.</StateMessage>);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Le fil est vide" })).toBeInTheDocument();
+
+    rerender(<StateMessage headingLevel={1} kind="not-found" title="Introuvable">Perdu.</StateMessage>);
+    expect(screen.getByRole("heading", { level: 1, name: "Introuvable" })).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("distingue les quatre états par un marqueur lisible", () => {
+    for (const kind of ["loading", "error", "empty", "not-found"] as const) {
+      const { container, unmount } = render(<StateMessage kind={kind} title={kind} />);
+      expect(container.querySelector(`[data-state="${kind}"]`)).not.toBeNull();
+      unmount();
+    }
+  });
 });

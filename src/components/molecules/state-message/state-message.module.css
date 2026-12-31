@@ -1,19 +1,32 @@
 .message {
-  grid-column: 1 / -1;
   display: grid;
   gap: var(--space-3);
   justify-items: start;
-  padding: var(--space-5);
-  border: var(--border-width-default) dashed var(--color-border-strong);
-  border-radius: var(--radius-surface);
-  background: var(--color-surface);
+  max-width: var(--layout-message-max);
+  padding-block: var(--space-4);
+  overflow-wrap: anywhere;
 }
 
 .message:focus-visible {
-  outline: var(--focus-ring-width) solid currentColor;
+  outline: var(--focus-ring-width) solid var(--color-accent);
   outline-offset: var(--space-2);
 }
 
-.error {
-  border: var(--border-width-strong) solid var(--color-text);
+.message h1,
+.message h2,
+.message h3 {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-heading);
+}
+
+/* Liens d'action (ex. « Revenir aux sujets ») : cible tactile d'au moins 44 px. */
+.message a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  color: var(--color-accent);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-hand);
+  font-weight: var(--font-weight-strong);
+  text-underline-offset: var(--space-1);
 }

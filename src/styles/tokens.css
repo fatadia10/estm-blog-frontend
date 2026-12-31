@@ -1,24 +1,30 @@
 :root {
-  /* Couleurs sémantiques neutres. Les couleurs de catégories restent des données métier. */
-  --color-canvas: #f7f7f5;
-  --color-surface: #ffffff;
-  --color-text: #191919;
-  --color-text-muted: #5c5c5c;
-  --color-border: #d9d9d4;
-  --color-border-strong: #9b9b95;
+  /* Couleurs « Le tableau » : vert profond, craie, craie jaune (accents), craie grise (détails). Aucune autre. */
+  --color-canvas: #18342b;
+  --color-text: #f2f0e8;
+  --color-accent: #e9d27a;
+  --color-text-muted: #b9c7bf;
 
-  /* Typographie */
-  --font-family-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typographie : écriture à la main pour titres et commentaires, DM Sans pour les longs textes. */
+  --font-family-hand: var(--font-hand-loaded), "Caveat", "Segoe Print", cursive;
+  --font-family-body: var(--font-body-loaded), "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
-  --font-size-title: 1.125rem;
-  --font-size-display: clamp(2rem, 8vw, 3.5rem);
+  --font-size-hand: 1.625rem;
+  --font-size-title: 2.125rem;
+  --font-size-section: 2.5rem;
+  --font-size-featured: clamp(2.5rem, 9vw, 3.5rem);
+  --font-size-estm: clamp(6rem, 28vw, 11rem);
+  --font-size-estm-compact: clamp(3.75rem, 17vw, 6.5rem);
+  --font-weight-body: 400;
   --font-weight-strong: 700;
+  --font-weight-heading: 700;
   --line-height-body: 1.6;
-  --line-height-display: 1.05;
-  --line-height-heading: 1.15;
-  --letter-spacing-wide: 0.04em;
+  --line-height-hand: 1.25;
+  --line-height-heading: 1.1;
+  --line-height-estm: 0.9;
+  --letter-spacing-wide: 0.06em;
 
   /* Espacements */
   --space-1: 0.25rem;
@@ -28,29 +34,38 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-8: 3rem;
+  --space-10: 4.5rem;
+  --header-title-gap: 1.25rem;
 
-  /* Formes, bordures et profondeur */
+  /* Traits : aucun cadre, aucune ombre. Seulement des traits de craie et le contour de focus. */
   --border-width-default: 0.0625rem;
   --border-width-strong: 0.125rem;
+  --chalk-stroke-width: 0.1875rem;
+  --chalk-rule-height: 0.75rem;
+  --chalk-short-width: 6rem;
+  --chalk-arrow-width: 1.5rem;
+  --chalk-arrow-height: 1.5rem;
   --focus-ring-width: 0.1875rem;
   --focus-ring-offset: 0.1875rem;
-  --radius-surface: 0.5rem;
   --radius-round: 50%;
-  --shadow-surface: 0 0.125rem 0.5rem rgb(25 25 25 / 8%);
+  --shadow-none: none;
+  --reply-indent: 1.75rem;
+  --number-column: 2.75rem;
 
-  /* Mouvement */
+  /* Mouvement : écrit à la craie, de gauche à droite. */
   --motion-fast: 120ms;
   --motion-reduced: 0.01ms;
   --motion-ease-standard: ease;
+  --motion-write-duration: 900ms;
+  --motion-write-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-pulse-duration: 1600ms;
 
   /* Contraintes partagées */
+  --size-touch-target: 2.75rem;
   --size-category-dot: 0.75rem;
-  --layout-content-max: 68rem;
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;
-  --layout-copy-max: 48rem;
-  --layout-sidebar-min: 13rem;
-  --layout-sidebar-max: 16rem;
+  --layout-copy-max: 36rem;
   --skip-link-hidden-offset: -5rem;
   --layer-skip-link: 10;
 }

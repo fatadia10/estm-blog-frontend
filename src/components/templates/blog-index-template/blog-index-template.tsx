@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SiteHeader } from "@/components/organisms/site-header/site-header";
 import styles from "./blog-index-template.module.css";
 
 type BlogIndexTemplateProps = {
@@ -9,12 +10,7 @@ type BlogIndexTemplateProps = {
 export function BlogIndexTemplate({ children }: BlogIndexTemplateProps) {
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <a href="#contenu" className={styles.skipLink}>Aller au contenu</a>
-        <p className={styles.school}>École supérieure de technologie et de management</p>
-        <h1>Blog officiel de l’ESTM</h1>
-        <p>Retrouvez les actualités du campus, les projets et les discussions de la communauté ESTM.</p>
-      </header>
+      <SiteHeader variant="home" />
       <main className={styles.main}>{children}</main>
     </div>
   );

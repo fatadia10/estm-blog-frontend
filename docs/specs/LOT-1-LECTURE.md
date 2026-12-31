@@ -65,3 +65,10 @@ Validé par : l’utilisateur. Date : 2026-12-29. Périmètre validé : critère
 ## 7. Vérification indépendante
 
 À remplir par Bineta, un verdict par critère L1-01 à L1-14 : preuve observée ou « non vérifié », en distinguant défaut et limite de preuve.
+
+## 8. Extension après validation : réponses lisibles, style « Le tableau »
+
+Décision de l'utilisateur (2026-12-30), sans spec dédiée : l'hypothèse « commentaires à plat » (§3) est remplacée par un affichage en retrait. Les commentaires sont écrits à même le tableau ; une réponse (`parent_id`) est en craie jaune, en retrait, avec une flèche dessinée et « X répond à Y ». Plafond : au-delà d'un niveau de réponse, plus de retrait supplémentaire. Un `parent_id` inconnu, d'un autre sujet, auto-référent, cyclique ou invalide s'affiche sans plantage (racine, sans « répond à » ; un `parent_id` invalide est lu comme absent ; dans un cycle, une moitié devient la réponse de l'autre). Seul changement de données : `parseComment` tolère un `parent_id` invalide ; aucune requête, URL ni route modifiée. Le style « Le Fil », d'abord essayé, a été refusé et remplacé (voir `docs/design-style-options.md`).
+Hors périmètre, inchangé : aucun bouton « Répondre », pas de publication (R11 reste à développer ; la profondeur autorisée à la publication reste à décider), aucun commentaire inventé dans le site (les commentaires de test sont dans `tests/e2e/fake-api.mjs`). Pour un prochain lot : code HTTP 200 sur une page introuvable et titre d'onglet identique partout.
+Retouches du 2026-12-31 (visuel seul) : sujet récent souligné en jaune au lieu d'être entouré ; titres soulignés seulement au survol et au focus ; sous-titre « Blog officiel » et « Catégories » ; « ESTM » cliquable sur les pages de sujet. Le titre d'onglet « Blog officiel de l'ESTM » reste inchangé (lot ultérieur).
+Preuves : `tests/e2e/tableau.spec.ts` (TB-01 à TB-17) et tests Vitest du fil de commentaires, du mapper et du contraste.

@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import type { Comment, Topic } from "@/domain/blog";
 import { RetryButton } from "@/components/atoms/retry-button/retry-button";
 import { StateMessage } from "@/components/molecules/state-message/state-message";
+import { TopicPageTemplate } from "@/components/templates/topic-page-template/topic-page-template";
 import { TopicDetail } from "@/components/organisms/topic-detail/topic-detail";
 import { getTopicRepository, parseTopicId } from "@/features/topics/topic-service";
-import styles from "./topic.module.css";
 
 type TopicPageProps = {
   params: Promise<{ id: string }>;
@@ -42,10 +42,10 @@ async function TopicContent({ params }: TopicPageProps) {
 
 export default function TopicPage({ params }: TopicPageProps) {
   return (
-    <main className={styles.page}>
+    <TopicPageTemplate>
       <Suspense fallback={<StateMessage kind="loading" title="Chargement du sujet…" />}>
         <TopicContent params={params} />
       </Suspense>
-    </main>
+    </TopicPageTemplate>
   );
 }

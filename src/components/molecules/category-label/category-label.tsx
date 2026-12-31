@@ -1,16 +1,10 @@
-import { CategoryDot } from "@/components/atoms/category-dot/category-dot";
 import styles from "./category-label.module.css";
 
 type CategoryLabelProps = {
-  color: string;
   name: string;
 };
 
-export function CategoryLabel({ color, name }: CategoryLabelProps) {
-  return (
-    <p className={styles.label}>
-      <CategoryDot color={color} />
-      {name}
-    </p>
-  );
+/** Nom de la catégorie seul : la couleur du service reste dans le domaine mais n'est pas affichée. */
+export function CategoryLabel({ name }: CategoryLabelProps) {
+  return <p className={styles.label}>{name}</p>;
 }

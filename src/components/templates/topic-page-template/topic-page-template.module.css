@@ -1,0 +1,8 @@
+.page {
+  width: min(calc(100% - var(--space-6)), var(--layout-reading-max));
+  margin-inline: auto;
+}
+
+.main {
+  padding: var(--space-4) 0 var(--space-10);
+}

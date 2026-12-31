@@ -1,0 +1,80 @@
+.header {
+  padding: var(--space-6) 0;
+}
+
+.compact {
+  padding: var(--space-3) 0;
+}
+
+.school {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.header h1 {
+  display: grid;
+  row-gap: var(--header-title-gap);
+  margin-top: var(--space-2);
+}
+
+.estm {
+  font-size: var(--font-size-estm);
+  line-height: var(--line-height-estm);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  color: var(--color-accent);
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-heading);
+}
+
+.underline {
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.intro {
+  max-width: var(--layout-copy-max);
+}
+
+/* Pages de sujet : même « ESTM » à la craie, plus petit, cliquable pour revenir à l'accueil. */
+.estmLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-estm-compact);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-estm);
+  text-decoration-thickness: var(--border-width-strong);
+  text-underline-offset: var(--space-1);
+  text-decoration-line: none;
+}
+
+.estmLink:hover,
+.estmLink:focus-visible {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--skip-link-hidden-offset);
+  z-index: var(--layer-skip-link);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-3);
+  background: var(--color-canvas);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-strong);
+  transition: top var(--motion-fast) var(--motion-ease-standard);
+}
+
+.skipLink:focus {
+  top: var(--space-3);
+}

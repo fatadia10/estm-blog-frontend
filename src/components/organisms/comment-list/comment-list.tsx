@@ -1,30 +1,29 @@
 import type { Comment } from "@/domain/blog";
+import { buildCommentThread } from "@/features/topics/comment-thread";
+import { CommentNode } from "@/components/molecules/comment-node/comment-node";
+import { StateMessage } from "@/components/molecules/state-message/state-message";
 import styles from "./comment-list.module.css";
 
 type CommentListProps = {
   comments: Comment[];
 };
 
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
-
-/** Commentaires à plat, dans l'ordre reçu du service (le regroupement des réponses relève du lot 5). */
+/** Commentaires écrits à même le tableau ; les réponses sont en retrait. Ordre du DOM = ordre de lecture. */
 export function CommentList({ comments }: CommentListProps) {
+  const entries = buildCommentThread(comments);
   return (
     <section aria-labelledby="comments-heading" className={styles.comments}>
       <h2 id="comments-heading">Commentaires</h2>
-      {comments.length === 0 ? (
-        <p>Aucun commentaire pour le moment.</p>
+      {entries.length === 0 ? (
+        <StateMessage headingLevel={3} kind="empty" title="Rien d’écrit pour l’instant">
+          Aucun commentaire pour le moment.
+        </StateMessage>
       ) : (
-        <ul className={styles.list}>
-          {comments.map((comment) => (
-            <li key={comment.id}>
-              <p className={styles.meta}>
-                {comment.author.displayName} · <time dateTime={comment.publishedAt}>{dateFormat.format(new Date(comment.publishedAt))}</time>
-              </p>
-              <p className={styles.body}>{comment.body}</p>
-            </li>
+        <ol aria-labelledby="comments-heading" className={styles.list}>
+          {entries.map(({ comment, level, replyTo }, index) => (
+            <CommentNode comment={comment} key={comment.id} level={level} replyTo={replyTo} separated={level === 0 && index > 0} />
           ))}
-        </ul>
+        </ol>
       )}
     </section>
   );

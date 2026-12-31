@@ -28,10 +28,30 @@ const topics = Array.from({ length: 25 }, (_, index) => {
     updated_at: new Date(Date.UTC(2026, 11, 1, 0, id)).toISOString(),
   };
 });
+const member = (id, display_name) => ({ id, username: `identifiant-technique-secret-${id}`, display_name });
+const memberB = member(2, "Autre Membre");
+const memberC = member(3, "Troisième Membre");
+const memberLong = member(4, "Prénom-Très-Long-Composé Nom-De-Famille-Encore-Plus-Long-Pour-Tester-Le-Débordement");
+const comment = (topic_id, id, parent_id, body, who, created_at) => ({ id, topic_id, parent_id, body, author: who, created_at });
 const comments = {
+  // Sujet 25 : plusieurs niveaux de réponses (jusqu'à 4), deux racines, ordre d'envoi volontairement mélangé.
   25: [
-    { id: 1, topic_id: 25, parent_id: null, body: "Premier commentaire synthétique.", author, created_at: "2026-12-02T10:00:00Z" },
-    { id: 2, topic_id: 25, parent_id: 1, body: "Réponse synthétique affichée à plat.", author: { ...author, id: 2, display_name: "Autre Membre" }, created_at: "2026-12-02T11:00:00Z" },
+    comment(25, 1, null, "Premier commentaire synthétique.", author, "2026-12-02T10:00:00Z"),
+    comment(25, 6, null, `Second commentaire racine, avec un mot interminable : ${"abcdefghij".repeat(12)}`, memberLong, "2026-12-03T09:00:00Z"),
+    comment(25, 5, 1, "Seconde réponse au premier commentaire.", memberC, "2026-12-02T14:00:00Z"),
+    comment(25, 2, 1, "Réponse synthétique de niveau 1.", memberB, "2026-12-02T11:00:00Z"),
+    comment(25, 4, 3, "Réponse de niveau 3, sans décalage supplémentaire.", memberB, "2026-12-02T13:00:00Z"),
+    comment(25, 3, 2, "Réponse de niveau 2, au même décalage que le niveau 1.", author, "2026-12-02T12:00:00Z"),
+  ],
+  // Sujet 23 : parent_id orphelin, auto-référence, valeur invalide, parent d'un autre sujet, cycle. Tout s'affiche à plat.
+  23: [
+    comment(23, 10, null, "Racine de contrôle.", author, "2026-12-04T10:00:00Z"),
+    comment(23, 11, 9999, "Orphelin : parent inconnu.", memberB, "2026-12-04T11:00:00Z"),
+    comment(23, 12, 12, "Auto-référence.", memberC, "2026-12-04T12:00:00Z"),
+    comment(23, 13, "abc", "Parent invalide.", author, "2026-12-04T13:00:00Z"),
+    comment(23, 14, 1, "Parent appartenant à un autre sujet.", memberB, "2026-12-04T14:00:00Z"),
+    comment(23, 15, 16, "Cycle, première moitié.", memberC, "2026-12-04T15:00:00Z"),
+    comment(23, 16, 15, "Cycle, seconde moitié.", author, "2026-12-04T16:00:00Z"),
   ],
 };
 

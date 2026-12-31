@@ -17,6 +17,7 @@ body {
   color: var(--color-text);
   background: var(--color-canvas);
   font-family: var(--font-family-body);
+  font-weight: var(--font-weight-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,6 +28,13 @@ body {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-hand);
+  font-weight: var(--font-weight-heading);
+}
+
 a {
   color: inherit;
 }
@@ -34,10 +42,25 @@ a {
 p { line-height: var(--line-height-body); }
 
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: var(--focus-ring-width) solid currentColor;
+  outline: var(--focus-ring-width) solid var(--color-accent);
   outline-offset: var(--focus-ring-offset);
 }
 
+/* Les titres apparaissent comme s'ils étaient écrits à la craie. État par défaut : statique. */
+@keyframes chalk-write {
+  from { clip-path: inset(-0.3em 100% -0.3em -0.3em); }
+  to { clip-path: inset(-0.3em -0.3em -0.3em -0.3em); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h1, h2, h3 {
+    animation: chalk-write var(--motion-write-duration) var(--motion-write-ease) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: var(--motion-reduced) !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: var(--motion-reduced) !important;
+  }
 }
