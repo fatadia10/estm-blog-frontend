@@ -1,0 +1,35 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--layout-form-max);
+}
+
+.general {
+  padding-block: var(--space-2);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-strong);
+  overflow-wrap: anywhere;
+}
+
+.prefix {
+  font-weight: var(--font-weight-strong);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.hidden {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Champs cachés (dont ceux ajoutés par React pour l'action) : jamais affichés, mais leur couleur calculée reste dans la palette. */
+.form input[type="hidden"] {
+  color: var(--color-text);
+}

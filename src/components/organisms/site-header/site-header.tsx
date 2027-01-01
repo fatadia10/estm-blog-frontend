@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ChalkRule } from "@/components/atoms/chalk-rule/chalk-rule";
+import { SiteAccount } from "@/components/organisms/site-account/site-account";
 import styles from "./site-header.module.css";
 
 type SiteHeaderProps = {
@@ -10,12 +12,21 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ variant, skipTarget = "#contenu" }: SiteHeaderProps) {
+  // La session se lit à la demande : le reste de l'en-tête reste statique, la zone du compte arrive derrière Suspense.
+  const account = (
+    <div className={styles.account}>
+      <Suspense fallback={null}><SiteAccount /></Suspense>
+    </div>
+  );
   return (
     <header className={`${styles.header} ${variant === "compact" ? styles.compact : ""}`}>
       <a className={styles.skipLink} href={skipTarget}>Aller au contenu</a>
       {variant === "home" ? (
         <>
-          <p className={styles.school}>École supérieure de technologie et de management</p>
+          <div className={styles.bar}>
+            <p className={styles.school}>École supérieure de technologie et de management</p>
+            {account}
+          </div>
           <h1>
             <span className={styles.estm}>ESTM</span>
             <span className={styles.subtitle}>Blog officiel</span>
@@ -24,7 +35,10 @@ export function SiteHeader({ variant, skipTarget = "#contenu" }: SiteHeaderProps
           <p className={styles.intro}>Retrouvez les actualités du campus, les projets et les discussions de la communauté ESTM.</p>
         </>
       ) : (
-        <Link aria-label="ESTM, retour à l’accueil" className={styles.estmLink} href="/"><span aria-hidden="true">ESTM</span></Link>
+        <div className={styles.bar}>
+          <Link aria-label="ESTM, retour à l’accueil" className={styles.estmLink} href="/"><span aria-hidden="true">ESTM</span></Link>
+          {account}
+        </div>
       )}
     </header>
   );

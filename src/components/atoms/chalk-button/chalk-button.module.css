@@ -1,0 +1,22 @@
+.button {
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
+  padding: var(--space-2) 0;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-hand);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-hand);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-strong);
+  text-underline-offset: var(--space-1);
+  cursor: pointer;
+}
+
+.button:disabled {
+  color: var(--color-text-muted);
+  cursor: progress;
+}

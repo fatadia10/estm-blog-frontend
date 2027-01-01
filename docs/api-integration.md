@@ -17,7 +17,7 @@ Adresse de base de production : https://api-blog-estm.artist-dev.com. Dernière 
 | Inscription | POST /api/v1/auth/signup puis POST /api/v1/auth/signup/confirm | Aucune ; pas de clé |
 | Connexion | POST /api/v1/auth/login | Identifiants du membre |
 | Profil et déconnexion | GET /api/v1/auth/me et POST /api/v1/auth/logout | Session Bearer du membre |
-| Publication | POST /api/v1/topics et POST /api/v1/topics/{topic_id}/comments | Session du membre pour préserver l’auteur |
+| Publication | POST /api/v1/topics et POST /api/v1/topics/{topic_id}/comments | Session du membre (la clé personnelle, schéma alternatif, ferait signer son titulaire) |
 
 Constats utiles au blog :
 
@@ -47,11 +47,35 @@ R08 est donc débloqué côté contrat, sous réserve d’une vérification avec
 
 `POST /api/v1/topics/{topic_id}/comments` accepte `{ body, parent_id }` : `body` de 1 à 5000 caractères, `parent_id` optionnel (entier positif). Les commentaires lus portent `parent_id`. Le contrat ne documente pas : la profondeur maximale des réponses, le refus d’un `parent_id` d’un autre sujet ou masqué (probablement 422 ou 404), ni l’idempotence. Ces points se vérifient avant d’implémenter R11. Un sujet ou un commentaire masqué disparaît des lectures publiques ; supprimer un commentaire supprime ses réponses (action d’administration).
 
+## Connexion, publication et clés personnelles : contrat relu le 31 décembre 2026
+
+Relecture en lecture seule du contrat public (version toujours **0.5.1**, OpenAPI 3.1.0), sans clé, sans jeton, sans écriture ni tentative de connexion. Une requête de pré-vérification CORS (`OPTIONS`, sans effet) a aussi été envoyée. Le numéro de version n’a pas changé, mais le contenu a évolué depuis la relecture du 29 décembre : routes de **clés personnelles** (`/api/v1/auth/api-keys`), `set-password`, rôle `student` et routes d’administration. Ces ajouts ne changent pas les parcours du blog ; ils changent la lecture de `ESTM_BLOG_API_KEY`.
+
+| Sujet | Ce que dit le contrat | Reste inconnu |
+| --- | --- | --- |
+| Connexion | `POST /api/v1/auth/login`, corps `{ email, password }` (mot de passe 1 à 1024 caractères). 200 : `{ access_token, token_type: "Bearer", expires_in }`. Refus : 401 « Identifiants invalides », 422. | Durée réelle (`expires_in` n’a pas de valeur documentée ; l’en-tête dit « session opaque courte »). Aucun 429 documenté sur la connexion. |
+| Profil | `GET /api/v1/auth/me` (Bearer) : `{ id, email, display_name, role }`, rôle parmi `member`, `student`, `super_admin`. 401 sinon. Le courriel s’y trouve : ne jamais le transmettre à l’interface. | — |
+| Déconnexion | `POST /api/v1/auth/logout` (Bearer) : 204, 401 si le jeton est déjà invalide. | Le jeton est-il vraiment révoqué côté service ? (non documenté, mais attendu) |
+| Rafraîchissement | Aucune route de rafraîchissement ni de prolongation. | Après expiration : nouvelle connexion obligatoire. |
+| Commenter | `POST /api/v1/topics/{topic_id}/comments`, corps `{ body (1 à 5000), parent_id (entier > 0, optionnel) }`. 201 renvoie le commentaire avec son `author`. Refus : 401, 403, 404, 422. | 413 et 429 non documentés. Règles de `parent_id` : aucune (même sujet ? profondeur ? masqué ?). |
+| Créer un sujet | `POST /api/v1/topics`, corps `{ title (4 à 180), body (10 à 20000), category_id }`. 201, 401, 403, 422. | 429 non documenté. |
+| Authentification des écritures | Deux schémas **alternatifs** (« ou ») : session `Authorization: Bearer <jeton>` **ou** clé `Authorization: ApiKey <jeton>`. Les deux passent par le même en-tête `Authorization` : on ne peut donc pas envoyer les deux. | — |
+| Doublons | Aucun en-tête `Idempotency-Key` ni équivalent dans le contrat. | Un renvoi crée probablement un second commentaire. |
+| Limites de débit | Seuls l’inscription (429) et le média citent 429. | Seuils inconnus. |
+| CORS | Une origine étrangère est refusée (« Disallowed CORS origin ») ; méthodes GET et POST, en-têtes `Authorization` et `Content-Type`. | — Le navigateur n’appelle de toute façon pas le service : tout passe par le serveur du site. |
+
+### Clés personnelles et `ESTM_BLOG_API_KEY`
+
+- Un membre connecté crée sa propre clé avec `POST /api/v1/auth/api-keys` (`label`, `scopes` parmi `topics:write` et `comments:write`). Le secret n’est montré qu’une fois. L’administration voit ces clés sous « clés API étudiantes », avec leur **propriétaire** (`owner` : id, courriel, nom affiché), une date d’expiration éventuelle et une date de révocation.
+- Les erreurs 401 et 403 des écritures parlent de « clé d’API absente ou invalide » et de « clé révoquée ou scope insuffisant » : la clé est rattachée à une personne et à des droits.
+- **Le contrat ne dit pas qui signe un commentaire créé avec une clé.** Rien n’indique une façon d’agir « au nom d’un membre » (aucun en-tête, aucun champ `on_behalf_of`). La lecture la plus probable : l’auteur est le propriétaire de la clé. Cela n’a pas été vérifié, car il faudrait écrire sur le service réel.
+- Conséquence : `ESTM_BLOG_API_KEY` ne sert pas à identifier l’application (les lectures sont publiques, la connexion n’exige rien) et ne peut pas servir à publier pour des membres sans les faire signer du nom de son titulaire. **Elle n’est pas utilisée par le lot 2, 3 ni 4**, voir [la spec](specs/LOT-2-A-4-PARTICIPATION.md). Le blog n’a pas besoin de clé pour que les membres écrivent : leur session suffit.
+
 La lecture publique (lot 1) passe par le service. L’adresse d’un sujet est /topics/<numéro> (numéro = identifiant du service) ; un numéro non entier ou inconnu mène à la page introuvable. En cas de panne, une erreur est affichée : jamais de données de démonstration.
 
 ## Configuration et tests
 
-Configurer ESTM_BLOG_API_URL côté serveur. ESTM_BLOG_API_KEY est facultative et réservée aux opérations techniques prévues. Les requêtes publiques n’en ont pas besoin. Ne jamais envoyer une clé et un jeton de session ensemble. Garder les secrets hors de Git, des journaux, du JavaScript client et des variables NEXT_PUBLIC_.
+Configurer ESTM_BLOG_API_URL côté serveur. ESTM_BLOG_API_KEY est facultative et **inutilisée** par le blog (voir « Clés personnelles » ci-dessus) ; si elle est présente dans l’environnement, le code ne la lit pas. Les requêtes publiques n’en ont pas besoin. Ne jamais envoyer une clé et un jeton de session ensemble. Garder les secrets hors de Git, des journaux, du JavaScript client et des variables NEXT_PUBLIC_.
 
 Conserver le jeton du membre côté serveur et utiliser un cookie de session HttpOnly, Secure en HTTPS et SameSite adapté. Protéger les mutations contre les requêtes intersites. Invalider la session à la déconnexion et isoler les réponses privées du cache partagé.
 

@@ -6,6 +6,23 @@
   padding: var(--space-3) 0;
 }
 
+/* Première ligne : l'école ou « ESTM » à gauche, le compte à droite ; même ordre dans le DOM et à l'écran. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.account {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: var(--size-touch-target);
+  margin-inline-start: auto;
+}
+
 .school {
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);

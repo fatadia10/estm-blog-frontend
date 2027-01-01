@@ -66,6 +66,8 @@
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;
   --layout-copy-max: 36rem;
+  --layout-form-max: 28rem;
+  --autofill-cover-size: 100rem;
   --skip-link-hidden-offset: -5rem;
   --layer-skip-link: 10;
 }

@@ -197,6 +197,7 @@ test("TB-15 titres des sujets : aucun soulignement au repos, soulignés au survo
   await page.mouse.move(0, 0);
   expect(await decoration()).toBe("none");
   await page.keyboard.press("Tab"); // lien d'évitement
+  await page.keyboard.press("Tab"); // « Se connecter » (compte du visiteur, ajouté au lot 2)
   await page.keyboard.press("Tab"); // premier sujet
   await page.keyboard.press("Tab"); // deuxième sujet
   await expect(link).toBeFocused();
@@ -237,13 +238,15 @@ test("TB-17 pages de sujet : grand « ESTM » plus petit que l'accueil, cliquabl
     expect(size).toBeGreaterThanOrEqual(48);
     expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
-  // Ordre de lecture : lien d'évitement, ESTM, retour, puis le sujet.
+  // Ordre de lecture : lien d'évitement, ESTM, « Se connecter » (lot 2), retour, puis le sujet.
   await page.goto("/topics/25");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: /aller au contenu/i })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "ESTM, retour à l’accueil" })).toBeFocused();
   expect(await page.getByRole("link", { name: "ESTM, retour à l’accueil" }).evaluate((element) => getComputedStyle(element).outlineColor)).toBe(YELLOW);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Se connecter" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: /retour aux sujets/i })).toBeFocused();
   await page.getByRole("link", { name: "ESTM, retour à l’accueil" }).click();
@@ -273,7 +276,7 @@ test("TB-01 TB-03 la palette du tableau et les polices Caveat et DM Sans", async
 
 test("TB-01 seules les quatre couleurs de craie sont utilisées à l'écran", async ({ page }) => {
   const allowed = new Set([BOARD, CHALK, YELLOW, "rgb(185, 199, 191)", TRANSPARENT]);
-  for (const path of ["/", "/topics/25"]) {
+  for (const path of ["/", "/topics/25", "/connexion"]) {
     await page.goto(path);
     await expect(page.locator("main h1, main article").first()).toBeVisible();
     const used = await page.evaluate(() => {
@@ -403,7 +406,7 @@ test("TB-11 le focus (craie jaune) est visible dans l'ordre du DOM, y compris su
   await page.goto("/");
   await expect(page.getByRole("article").first()).toBeVisible();
   const visited: string[] = [];
-  for (let step = 0; step < 4; step += 1) {
+  for (let step = 0; step < 5; step += 1) {
     await page.keyboard.press("Tab");
     const focus = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement;
@@ -416,7 +419,7 @@ test("TB-11 le focus (craie jaune) est visible dans l'ordre du DOM, y compris su
     visited.push(focus.text);
   }
   expect(visited[0]).toMatch(/aller au contenu/i);
-  expect(visited.slice(1)).toEqual(["Sujet synthétique 25", "Sujet synthétique 24", "Sujet synthétique 23"]);
+  expect(visited.slice(1)).toEqual(["Se connecter", "Sujet synthétique 25", "Sujet synthétique 24", "Sujet synthétique 23"]);
 
   await setMode("down");
   await page.goto("/");

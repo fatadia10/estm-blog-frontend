@@ -36,13 +36,16 @@ Contrat relu en v0.5.1 (29 décembre 2026) : l’inscription (R08) et les répon
 
 | Lot | Contenu | Dépend de | État |
 | --- | --- | --- | --- |
-| 1 | Lire les sujets réels : R01, R02, R03, R10, avec correction de `npm run typecheck` | — | [spec brouillon](LOT-1-LECTURE.md) |
-| 2 | Se connecter, compte, déconnexion : R04 | 1 | à spécifier |
-| 3 | S’inscrire : R08 (code par courriel, puis connexion R04) | 2 | débloqué côté contrat ; à spécifier |
-| 4 | Créer un sujet et commenter : R07 | 2 | à spécifier |
-| 5 | Répondre à un commentaire et lire les réponses : R11 (la lecture groupée des réponses peut être avancée sur demande ; le lot 1 affiche les commentaires à plat) | 4 | débloqué côté contrat ; à spécifier |
-| 6 | Pagination de la liste des sujets (le lot 1 affiche les 20 premiers) | 1 | plus tard ; l’API donne offset et limit mais pas de total |
-| 7 | Médias : R09 | 4 | service d’envoi non disponible ; en attente |
+| 1 | Lire les sujets réels : R01, R02, R03, R10, avec correction de `npm run typecheck` | — | [spec validée](LOT-1-LECTURE.md), committé |
+| 2 | Se connecter, compte, déconnexion : R04 (session membre uniquement, sans clé) | 1 | [spec](LOT-2-A-4-PARTICIPATION.md), validé par l’utilisateur le 2026-12-31 (découpage accepté ; hypothèses de la spec acceptées par l’instruction de développer) ; développé, en attente d’essai et de vérification |
+| 3 | Commenter un sujet, affichage sans rechargement : R07 (partie commentaire) | 2 | [spec brouillon](LOT-2-A-4-PARTICIPATION.md), à valider |
+| 4 | Répondre à un commentaire : R11 (écriture ; la lecture des réponses existe déjà) | 3 | [spec brouillon](LOT-2-A-4-PARTICIPATION.md), à valider |
+| 5 | Créer un sujet : R07 (partie sujet) | 2 | à spécifier (hors de la demande actuelle) |
+| 6 | S’inscrire : R08 (code par courriel, puis connexion R04) | 2 | débloqué côté contrat ; à spécifier ; compte de test requis |
+| 7 | Pagination de la liste des sujets (le lot 1 affiche les 20 premiers) | 1 | plus tard ; l’API donne offset et limit mais pas de total |
+| 8 | Médias : R09 | 5 | service d’envoi non disponible ; en attente |
+
+Proposition du 31 décembre 2026 (à valider) : l’ancien lot 4 « créer un sujet et commenter » est scindé pour livrer d’abord le commentaire, puis la réponse, plus petits à vérifier ; la création de sujet et l’inscription passent après. Ancienne numérotation : 3 inscription, 4 sujet et commentaire, 5 réponses, 6 pagination, 7 médias.
 
 R05 et R06 s’appliquent à chaque lot. La mise en ligne est exclue du lot 1 et demandée séparément.
 

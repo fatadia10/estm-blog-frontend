@@ -1,0 +1,40 @@
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: var(--layout-form-max);
+  overflow-wrap: anywhere;
+}
+
+.panel h1 {
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-heading);
+}
+
+.panel > svg {
+  max-width: var(--layout-form-max);
+}
+
+.lead {
+  max-width: var(--layout-copy-max);
+}
+
+.notice {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-strong);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  color: var(--color-accent);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-hand);
+  font-weight: var(--font-weight-strong);
+  text-underline-offset: var(--space-1);
+}
+
+.panel form {
+  width: 100%;
+}
