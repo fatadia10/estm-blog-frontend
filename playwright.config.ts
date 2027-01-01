@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { FAKE_KEY } from "./tests/support/fake-credentials.mjs";
 
 const apiPort = 3101;
 
@@ -20,7 +21,8 @@ export default defineConfig({
     },
     {
       command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
-      env: { ESTM_BLOG_API_URL: `http://127.0.0.1:${apiPort}` },
+      // Clé FACTICE : elle prime sur toute valeur d'un fichier .env du poste et ne correspond à aucun compte réel.
+      env: { ESTM_BLOG_API_URL: `http://127.0.0.1:${apiPort}`, ESTM_BLOG_API_KEY: FAKE_KEY, ESTM_BLOG_FEED_CACHE_MS: "1500" },
       url: "http://127.0.0.1:3100",
       reuseExistingServer: false,
     },

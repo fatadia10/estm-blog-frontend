@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DraftsCleaner } from "@/components/atoms/drafts-cleaner/drafts-cleaner";
 import { ChalkRule } from "@/components/atoms/chalk-rule/chalk-rule";
 import { LoginForm } from "@/components/organisms/login-form/login-form";
 import { LOGOUT_NOTICES, type LoginState, type LogoutNotice } from "@/features/session/login-state";
@@ -19,6 +20,7 @@ export function LoginPanel({ next, action, notice, signedInAs }: LoginPanelProps
     <section aria-labelledby="connexion-titre" className={styles.panel} id="connexion">
       <h1 id="connexion-titre">Se connecter</h1>
       <ChalkRule shape="underline" />
+      {notice ? <DraftsCleaner /> : null}
       {notice ? <p className={styles.notice} role="status">{LOGOUT_NOTICES[notice]}</p> : null}
       {signedInAs ? (
         <>

@@ -230,7 +230,7 @@ test("TB-17 pages de sujet : grand « ESTM » plus petit que l'accueil, cliquabl
     const link = page.getByRole("link", { name: "ESTM, retour à l’accueil" });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "/");
-    expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/^ESTM$/);
     await expect(page.locator("main")).toHaveCount(1);
     const size = await link.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
@@ -246,7 +246,7 @@ test("TB-17 pages de sujet : grand « ESTM » plus petit que l'accueil, cliquabl
   await expect(page.getByRole("link", { name: "ESTM, retour à l’accueil" })).toBeFocused();
   expect(await page.getByRole("link", { name: "ESTM, retour à l’accueil" }).evaluate((element) => getComputedStyle(element).outlineColor)).toBe(YELLOW);
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Se connecter" })).toBeFocused();
+  await expect(page.getByRole("group", { name: "Compte" }).getByRole("link", { name: "Se connecter" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: /retour aux sujets/i })).toBeFocused();
   await page.getByRole("link", { name: "ESTM, retour à l’accueil" }).click();

@@ -16,12 +16,13 @@ vi.mock("next/navigation", () => ({
 vi.mock("./session", () => ({
   startSession: mocks.startSession,
   endSession: mocks.endSession,
-  readSessionToken: mocks.readSessionToken,
+  readSessionToken: (...args: unknown[]) => mocks.readSessionToken(...args),
   isSameOriginMutation: mocks.isSameOriginMutation,
   getAuthClient: () => mocks.client,
 }));
 
 import { loginAction, logoutAction } from "./actions";
+import { FAKE_TOKEN, PWD } from "../../../tests/support/fake-credentials.mjs";
 
 const form = (values: Record<string, string>) => {
   const data = new FormData();
@@ -48,7 +49,7 @@ beforeEach(() => {
 
 describe("loginAction", () => {
   it("connexion réussie : cookie posé avec la durée du service, retour à la page demandée", async () => {
-    const login = vi.fn(async () => ({ status: "ok" as const, grant: { token: "jeton-factice", expiresInSeconds: 600 } }));
+    const login = vi.fn(async () => ({ status: "ok" as const, grant: { token: FAKE_TOKEN, expiresInSeconds: 600 } }));
     mocks.client = stubClient({ login });
     const target = await redirectOf(() => loginAction(INITIAL_LOGIN_STATE, form({ email: " a@exemple.invalid ", password: "mdp-factice", next: "/topics/25" })));
     expect(target).toBe("/topics/25");
@@ -78,7 +79,7 @@ describe("loginAction", () => {
     ["unavailable", /indisponible/],
   ] as const)("issue %s : message écrit par le site, aucune session, aucun mot de passe renvoyé", async (status, message) => {
     mocks.client = stubClient({ login: vi.fn(async () => ({ status }) as never) });
-    const state = await loginAction(INITIAL_LOGIN_STATE, form({ email: "a@exemple.invalid", password: "mot-de-passe-factice" }));
+    const state = await loginAction(INITIAL_LOGIN_STATE, form({ email: "a@exemple.invalid", password: PWD }));
     expect(state.status).toBe("error");
     expect(state.status === "error" && state.message).toMatch(message);
     expect(state.email).toBe("a@exemple.invalid");

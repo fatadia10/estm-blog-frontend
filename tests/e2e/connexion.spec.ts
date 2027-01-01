@@ -1,4 +1,5 @@
 import { expect as baseExpect, test, type BrowserContext, type Page } from "@playwright/test";
+import { PWD_A, PWD_B, PWD_BAD, PWD_C, PWD_X } from "../support/fake-credentials.mjs";
 
 // Le serveur de développement compile chaque route à la première visite : délais généreux après une connexion.
 const expect = baseExpect.configure({ timeout: 15_000 });
@@ -7,9 +8,9 @@ test.setTimeout(90_000);
 // Lot 2 : connexion, compte, déconnexion. Fausse API locale uniquement, comptes et jetons SYNTHÉTIQUES.
 const API = "http://127.0.0.1:3101";
 const SITE = "http://127.0.0.1:3100";
-const A = { email: "membre.a@exemple.invalid", password: "mot-de-passe-factice-a", name: "Membre Synthétique A" };
-const B = { email: "membre.b@exemple.invalid", password: "mot-de-passe-factice-b", name: "Membre Synthétique B" };
-const LONG = { email: "membre.long@exemple.invalid", password: "mot-de-passe-factice-c", name: "Prénom-Très-Long-Composé Nom-De-Famille-Encore-Plus-Long-Pour-Tester-Le-Débordement" };
+const A = { email: "membre.a@exemple.invalid", password: PWD_A, name: "Membre Synthétique A" };
+const B = { email: "membre.b@exemple.invalid", password: PWD_B, name: "Membre Synthétique B" };
+const LONG = { email: "membre.long@exemple.invalid", password: PWD_C, name: "Prénom-Très-Long-Composé Nom-De-Famille-Encore-Plus-Long-Pour-Tester-Le-Débordement" };
 const YELLOW = "rgb(233, 210, 122)";
 
 const control = (action: string, value = "") => fetch(`${API}/__auth/${action}${value ? `/${value}` : ""}`, { method: "POST" });
@@ -120,7 +121,7 @@ test("L2-03 membre déjà connecté : le lien « Continuer » ne devient jamais 
 
 test("L2-04 mauvais identifiants : message unique, mot de passe vidé, adresse conservée, erreur annoncée", async ({ page, context }) => {
   await page.goto("/connexion");
-  await fillAndSubmit(page, { email: A.email, password: "mauvais-mot-de-passe-factice" });
+  await fillAndSubmit(page, { email: A.email, password: PWD_BAD });
   const alert = alerts(page);
   await expect(alert).toHaveText("Erreur : Adresse ou mot de passe incorrect.");
   await expect(page.getByLabel("Adresse e-mail")).toHaveValue(A.email);
@@ -131,7 +132,7 @@ test("L2-04 mauvais identifiants : message unique, mot de passe vidé, adresse c
   expect(await page.content()).not.toContain("mauvais-mot-de-passe-factice");
 
   // Une adresse inconnue donne exactement le même message : on ne révèle pas quels comptes existent.
-  await fillAndSubmit(page, { email: "inconnu@exemple.invalid", password: "mot-de-passe-factice-x" });
+  await fillAndSubmit(page, { email: "inconnu@exemple.invalid", password: PWD_X });
   await expect(alert).toHaveText("Erreur : Adresse ou mot de passe incorrect.");
   await expect(page.getByLabel("Adresse e-mail")).toHaveValue("inconnu@exemple.invalid");
 });
@@ -217,7 +218,7 @@ test("L2-08 déconnexion : cookie effacé, service informé, retour à « Se con
   await expect(page).toHaveURL(/\/connexion\?statut=deconnecte$/);
   await expect(page.getByText("Vous êtes déconnecté.")).toBeVisible();
   expect(await sessionCookie(context)).toBeUndefined();
-  expect((await apiLog()).filter((entry) => entry.path === "/api/v1/auth/logout")).toEqual([{ method: "POST", path: "/api/v1/auth/logout", scheme: "Bearer" }]);
+  expect((await apiLog()).filter((entry) => entry.path === "/api/v1/auth/logout")).toEqual([{ method: "POST", path: "/api/v1/auth/logout", scheme: "Bearer", keyHeader: false }]);
   await page.goto("/topics/25");
   await expect(account(page).getByRole("link", { name: "Se connecter" })).toBeVisible();
   await expect(page.getByText(A.name)).toHaveCount(0);

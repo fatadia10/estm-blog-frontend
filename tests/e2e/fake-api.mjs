@@ -4,6 +4,7 @@
 // Comptes, courriels, mots de passe et jetons sont INVENTÉS (domaine réservé .invalid) : aucune donnée réelle, aucun appel au vrai service.
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
+import { FAKE_KEY } from "../support/fake-credentials.mjs";
 
 const port = Number(process.env.FAKE_API_PORT ?? 3101);
 const CATEGORY_NAMES = [
@@ -92,6 +93,14 @@ const readJson = (request) =>
   });
 const failure = (response, status, code, message) => send(response, status, { error: { code, message, details: null } });
 
+// Clé d'API FACTICE : la vraie clé n'existe nulle part dans ce dépôt. Le site la reçoit par l'environnement du test.
+const FEED_KEY = FAKE_KEY;
+const keyOwner = { id: 900, username: "identifiant-technique-secret-cle", display_name: "Titulaire Factice de la Clé" };
+const initialComments = structuredClone(comments);
+let nextCommentId = 1000;
+let keyMode = "ok"; // ok | 401 | 403 | 503 : réponse aux lectures faites avec la clé
+let postMode = "ok"; // ok | 401 | 403 | 404 | 422 | 429 | 503 | slow | save-then-drop
+
 let mode = "ok";
 const send = (response, status, body) => {
   response.writeHead(status, { "Content-Type": "application/json" });
@@ -116,11 +125,25 @@ createServer(async (request, response) => {
     else if (action === "me-mode") meMode = value;
     else if (action === "expires-in") expiresIn = Number(value);
     else if (action === "expire-all") for (const record of tokens.values()) record.expiresAt = 0;
-    else if (action === "reset") { tokens.clear(); requestLog.length = 0; lastToken = null; loginMode = logoutMode = meMode = "ok"; expiresIn = 3600; }
+    else if (action === "key-mode") keyMode = value;
+    else if (action === "post-mode") postMode = value;
+    else if (action === "other-comment") {
+      // Simule le commentaire d'un autre membre (Autre Membre), publié hors du site.
+      const topicId = Number(value);
+      const created = comment(topicId, nextCommentId++, url.searchParams.get("parent") ? Number(url.searchParams.get("parent")) : null, url.searchParams.get("body") ?? "Commentaire d'un autre membre.", memberB, new Date().toISOString());
+      (comments[topicId] ??= []).push(created);
+      return send(response, 200, { id: created.id });
+    }
+    else if (action === "reset") {
+      tokens.clear(); requestLog.length = 0; lastToken = null; loginMode = logoutMode = meMode = "ok"; expiresIn = 3600; keyMode = postMode = "ok";
+      for (const key of Object.keys(comments)) delete comments[key];
+      Object.assign(comments, structuredClone(initialComments));
+      nextCommentId = 1000;
+    }
     else return send(response, 404, { error: { code: "NOT_FOUND", message: "Commande inconnue." } });
     return send(response, 200, { ok: true });
   }
-  if (url.pathname.startsWith("/api/")) requestLog.push({ method: request.method, path: url.pathname, scheme: authScheme(request) });
+  if (url.pathname.startsWith("/api/")) requestLog.push({ method: request.method, path: url.pathname, scheme: authScheme(request), keyHeader: Boolean(request.headers["x-api-key"]) });
 
   if (url.pathname.startsWith("/api/v1/auth/")) {
     if (mode === "down") return failure(response, 503, "UNAVAILABLE", "Service indisponible.");
@@ -158,6 +181,48 @@ createServer(async (request, response) => {
       return response.end();
     }
     return failure(response, 404, "NOT_FOUND", "Introuvable.");
+  }
+
+  const commentsRoute = url.pathname.match(/^\/api\/v1\/topics\/(\d+)\/comments$/);
+  if (commentsRoute && request.method === "POST") {
+    const topicId = Number(commentsRoute[1]);
+    const entry = requestLog[requestLog.length - 1];
+    if (request.headers["x-api-key"]) return failure(response, 400, "UNEXPECTED_CREDENTIALS", "En-tête x-api-key non pris en charge.");
+    const body = await readJson(request);
+    entry.keys = body && typeof body === "object" ? Object.keys(body).sort() : []; // noms des champs seulement, jamais le texte
+    const header = request.headers.authorization ?? "";
+    const isKey = header === `ApiKey ${FEED_KEY}`;
+    const record = tokens.get(bearerToken(request) ?? "");
+    const valid = record && !record.revoked && record.expiresAt > Date.now();
+    if (postMode === "slow") await new Promise((resolve) => setTimeout(resolve, 1500));
+    if (postMode === "401" || (!isKey && !valid)) return failure(response, 401, "UNAUTHORIZED", "Clé d'API absente ou invalide.");
+    if (postMode === "403") return failure(response, 403, "FORBIDDEN", "Clé révoquée ou scope insuffisant.");
+    if (postMode === "404") return failure(response, 404, "TOPIC_NOT_FOUND", "Sujet introuvable.");
+    if (postMode === "429") return failure(response, 429, "RATE_LIMITED", "Trop de requêtes.");
+    if (postMode === "503") return failure(response, 503, "UNAVAILABLE", "Service indisponible.");
+    if (postMode === "422") return failure(response, 422, "VALIDATION_ERROR", "Données invalides.");
+    if (!topics.some((topic) => topic.id === topicId)) return failure(response, 404, "TOPIC_NOT_FOUND", "Le sujet demandé n'existe pas.");
+    if (typeof body?.body !== "string" || body.body.length < 1 || Array.from(body.body).length > 5000) return failure(response, 422, "VALIDATION_ERROR", "Texte invalide.");
+    if (body.parent_id !== undefined && body.parent_id !== null) {
+      // Règle SYNTHÉTIQUE (le contrat ne dit rien) : le parent doit exister dans le même sujet.
+      if (!Number.isInteger(body.parent_id) || body.parent_id <= 0 || !(comments[topicId] ?? []).some((item) => item.id === body.parent_id)) return failure(response, 422, "VALIDATION_ERROR", "Commentaire parent invalide.");
+    }
+    // L'auteur vient de la session (Bearer). Une clé signerait du nom de son titulaire : le site ne doit jamais le faire.
+    const profile = isKey ? undefined : accounts.find((item) => item.email === record.email).profile;
+    const who = isKey ? keyOwner : { id: profile.id, username: `identifiant-technique-secret-${profile.id}`, display_name: profile.display_name };
+    const created = comment(topicId, nextCommentId++, body.parent_id ?? null, body.body, who, new Date().toISOString());
+    (comments[topicId] ??= []).push(created);
+    if (postMode === "save-then-drop") return request.socket.destroy(); // enregistré, mais la réponse n'arrive jamais
+    return send(response, 201, created);
+  }
+  if (commentsRoute && request.method === "GET" && request.headers.authorization) {
+    // Lecture des commentaires avec la clé factice (mise à jour automatique) : un jeton de membre n'a rien à faire ici.
+    if (mode === "down") return failure(response, 503, "UNAVAILABLE", "Service indisponible.");
+    if (request.headers["x-api-key"] || !request.headers.authorization.startsWith("ApiKey ")) return failure(response, 400, "UNEXPECTED_CREDENTIALS", "Seule une clé est attendue pour cette lecture.");
+    if (request.headers.authorization !== `ApiKey ${FEED_KEY}` || keyMode === "401") return failure(response, 401, "UNAUTHORIZED", "Clé d'API absente ou invalide.");
+    if (keyMode === "403") return failure(response, 403, "FORBIDDEN", "Clé révoquée.");
+    if (keyMode === "503") return failure(response, 503, "UNAVAILABLE", "Service indisponible.");
+    return send(response, 200, comments[Number(commentsRoute[1])] ?? []);
   }
 
   if (request.method !== "GET") return send(response, 405, { error: { code: "METHOD_NOT_ALLOWED", message: "Lecture seule." } });

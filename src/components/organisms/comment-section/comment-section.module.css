@@ -1,0 +1,38 @@
+.participation {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.announcement:empty {
+  display: none;
+}
+
+.announcement {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-strong);
+}
+
+.note {
+  max-width: var(--layout-copy-max);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.invitation {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  color: var(--color-accent);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-hand);
+  font-weight: var(--font-weight-strong);
+  text-underline-offset: var(--space-1);
+}

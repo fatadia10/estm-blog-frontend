@@ -36,3 +36,14 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.comment:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.extras {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}

@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { cookieLifetimeSeconds, parseLoginGrant, parseMember } from "./session-mapper";
+import { TOKEN_B } from "../../../tests/support/fake-credentials.mjs";
 
 describe("parseLoginGrant", () => {
   it("accepte une réponse de connexion conforme", () => {
-    expect(parseLoginGrant({ access_token: "jeton-factice-abc", token_type: "Bearer", expires_in: 3600 })).toEqual({ token: "jeton-factice-abc", expiresInSeconds: 3600 });
+    expect(parseLoginGrant({ access_token: TOKEN_B, token_type: "Bearer", expires_in: 3600 })).toEqual({ token: TOKEN_B, expiresInSeconds: 3600 });
     expect(parseLoginGrant({ access_token: "x", token_type: "bearer", expires_in: 59.9 })?.expiresInSeconds).toBe(59);
   });
 

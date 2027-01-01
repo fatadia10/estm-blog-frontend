@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createAuthClient } from "./auth-client";
+import { FAKE_TOKEN, PWD } from "../../../tests/support/fake-credentials.mjs";
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
@@ -11,13 +12,13 @@ const headersOf = (call: unknown[]) => (call[1] as RequestInit).headers as Recor
 
 describe("createAuthClient.login", () => {
   it("envoie l'adresse et le mot de passe seulement, sans aucun en-tête d'authentification, et renvoie le jeton", async () => {
-    const { client, fetchImpl } = clientWith(() => json(200, { access_token: "jeton-factice", token_type: "Bearer", expires_in: 120 }));
+    const { client, fetchImpl } = clientWith(() => json(200, { access_token: FAKE_TOKEN, token_type: "Bearer", expires_in: 120 }));
     const outcome = await client.login("a@exemple.invalid", "mot-de-passe-factice");
-    expect(outcome).toEqual({ status: "ok", grant: { token: "jeton-factice", expiresInSeconds: 120 } });
+    expect(outcome).toEqual({ status: "ok", grant: { token: FAKE_TOKEN, expiresInSeconds: 120 } });
     const [url, init] = fetchImpl.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("http://service.invalid/api/v1/auth/login");
     expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body as string)).toEqual({ email: "a@exemple.invalid", password: "mot-de-passe-factice" });
+    expect(JSON.parse(init.body as string)).toEqual({ email: "a@exemple.invalid", password: PWD });
     expect(Object.keys(headersOf(fetchImpl.mock.calls[0]))).not.toContain("Authorization");
     expect(init.cache).toBe("no-store");
     expect(init.credentials).toBe("omit");

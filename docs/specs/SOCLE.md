@@ -38,8 +38,8 @@ Contrat relu en v0.5.1 (29 décembre 2026) : l’inscription (R08) et les répon
 | --- | --- | --- | --- |
 | 1 | Lire les sujets réels : R01, R02, R03, R10, avec correction de `npm run typecheck` | — | [spec validée](LOT-1-LECTURE.md), committé |
 | 2 | Se connecter, compte, déconnexion : R04 (session membre uniquement, sans clé) | 1 | [spec](LOT-2-A-4-PARTICIPATION.md), validé par l’utilisateur le 2026-12-31 (découpage accepté ; hypothèses de la spec acceptées par l’instruction de développer) ; développé, en attente d’essai et de vérification |
-| 3 | Commenter un sujet, affichage sans rechargement : R07 (partie commentaire) | 2 | [spec brouillon](LOT-2-A-4-PARTICIPATION.md), à valider |
-| 4 | Répondre à un commentaire : R11 (écriture ; la lecture des réponses existe déjà) | 3 | [spec brouillon](LOT-2-A-4-PARTICIPATION.md), à valider |
+| 3 | Commenter un sujet, affichage sans rechargement : R07 (partie commentaire) ; relecture régulière côté serveur (clé `ESTM_BLOG_API_KEY` si utilisable, sinon lecture publique ; mémoire courte et limite par adresse) | 2 | [spec](LOT-2-A-4-PARTICIPATION.md), validé par l’utilisateur le 2027-01-01 ; développé, en attente d’essai et de vérification |
+| 4 | Répondre à un commentaire : R11 (écriture ; la lecture des réponses existe déjà) | 3 | [spec](LOT-2-A-4-PARTICIPATION.md), validé par l’utilisateur le 2027-01-01 ; développé, en attente d’essai et de vérification |
 | 5 | Créer un sujet : R07 (partie sujet) | 2 | à spécifier (hors de la demande actuelle) |
 | 6 | S’inscrire : R08 (code par courriel, puis connexion R04) | 2 | débloqué côté contrat ; à spécifier ; compte de test requis |
 | 7 | Pagination de la liste des sujets (le lot 1 affiche les 20 premiers) | 1 | plus tard ; l’API donne offset et limit mais pas de total |

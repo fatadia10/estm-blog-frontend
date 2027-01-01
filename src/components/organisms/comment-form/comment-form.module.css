@@ -1,0 +1,44 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--layout-copy-max);
+}
+
+.general {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-strong);
+  overflow-wrap: anywhere;
+}
+
+.prefix {
+  font-weight: var(--font-weight-strong);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  color: var(--color-accent);
+  font-family: var(--font-family-hand);
+  font-size: var(--font-size-hand);
+  text-underline-offset: var(--space-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.hidden {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
